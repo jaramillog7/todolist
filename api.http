@@ -29,6 +29,12 @@ Content-Type: application/json
   "texto": "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901"
 }
 
+### GET tarea creada por ID: 200. Ejecuta crearTarea primero.
+GET {{baseUrl}}/api/tareas/{{crearTarea.response.body.$.id}}
+
+### GET tarea inexistente por ID: 404
+GET {{baseUrl}}/api/tareas/id-inexistente
+
 ### PUT tarea creada: 200
 PUT {{baseUrl}}/api/tareas/{{crearTarea.response.body.$.id}}
 Content-Type: application/json
@@ -105,6 +111,12 @@ Content-Type: application/json
   "address": "Calle 10",
   "gender": "Other"
 }
+
+### GET contacto creado por ID: 200. Ejecuta crearContacto primero.
+GET {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
+
+### GET contacto inexistente por ID: 404
+GET {{baseUrl}}/api/contactos/id-inexistente
 
 ### PUT contacto creado: 200
 PUT {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
