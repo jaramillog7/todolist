@@ -1,8 +1,9 @@
 const express = require('express');
 const path = require('path');
 const tareasRoutes = require('./routes/tareas');
+const tareasProfesorRoutes = require('./routes/tareasProfesor');
 const contactosRoutes = require('./routes/contactos');
-const tareasController = require('./controllers/tareas');
+const tareasController = require('./controllers/tareasProfesor');
 const contactosController = require('./controllers/contactos');
 
 const app = express();
@@ -26,7 +27,7 @@ app.post('/contactos', contactosController.crear);
 app.use('/tareas', express.static(path.join(__dirname, '..', 'tareas')));
 app.use('/contactos', express.static(path.join(__dirname, '..', 'contactos')));
 
-app.use('/tareas', tareasRoutes);
+app.use('/tareas', tareasProfesorRoutes);
 app.use('/contactos', contactosRoutes);
 
 if (require.main === module) {
