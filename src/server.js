@@ -18,6 +18,10 @@ app.get('/', (req, res) => {
 app.use('/tareas', express.static(path.join(__dirname, '..', 'tareas')));
 app.use('/contactos', express.static(path.join(__dirname, '..', 'contactos')));
 
-app.listen(PORT, () => {
-    console.log(`Servidor disponible en http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor disponible en http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
