@@ -1,0 +1,152 @@
+@baseUrl = http://localhost:3000
+
+# Tareas. Ejecuta crearTarea antes de actualizarla o eliminarla.
+### GET tareas: 200
+GET {{baseUrl}}/api/tareas
+
+### POST tarea válida: 201
+# @name crearTarea
+POST {{baseUrl}}/api/tareas
+Content-Type: application/json
+
+{
+  "texto": "Preparar el taller"
+}
+
+### POST tarea inválida (texto vacío): 400
+POST {{baseUrl}}/api/tareas
+Content-Type: application/json
+
+{
+  "texto": "   "
+}
+
+### POST tarea inválida (más de 100 caracteres): 400
+POST {{baseUrl}}/api/tareas
+Content-Type: application/json
+
+{
+  "texto": "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901"
+}
+
+### PUT tarea creada: 200
+PUT {{baseUrl}}/api/tareas/{{crearTarea.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "texto": "Taller terminado",
+  "completada": true
+}
+
+### PUT tarea inválida (completada no es booleano): 400
+PUT {{baseUrl}}/api/tareas/{{crearTarea.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "texto": "Taller terminado",
+  "completada": "true"
+}
+
+### PUT tarea inexistente: 404
+PUT {{baseUrl}}/api/tareas/id-inexistente
+Content-Type: application/json
+
+{
+  "texto": "Otra tarea",
+  "completada": false
+}
+
+### DELETE tarea inexistente: 404
+DELETE {{baseUrl}}/api/tareas/id-inexistente
+
+### DELETE tarea creada: 204, sin contenido. Ejecutar al final.
+DELETE {{baseUrl}}/api/tareas/{{crearTarea.response.body.$.id}}
+
+# Contactos. Ejecuta crearContacto antes de actualizarlo o eliminarlo.
+### GET contactos: 200
+GET {{baseUrl}}/api/contactos
+
+### POST contacto válido: 201
+# @name crearContacto
+POST {{baseUrl}}/api/contactos
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "phone": "0012345678",
+  "city": "Cali",
+  "address": "Calle 10",
+  "gender": "Female"
+}
+
+### POST contacto inválido (campo obligatorio vacío): 400
+POST {{baseUrl}}/api/contactos
+Content-Type: application/json
+
+{
+  "firstName": "   ",
+  "lastName": "Pérez",
+  "phone": "0012345678",
+  "city": "Cali",
+  "address": "Calle 10",
+  "gender": "Female"
+}
+
+### POST contacto inválido (género no permitido): 400
+POST {{baseUrl}}/api/contactos
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "phone": "0012345678",
+  "city": "Cali",
+  "address": "Calle 10",
+  "gender": "Other"
+}
+
+### PUT contacto creado: 200
+PUT {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "phone": "0012345678",
+  "city": "Bogotá",
+  "address": "Calle 20",
+  "gender": "Female"
+}
+
+### PUT contacto inválido (teléfono no es texto): 400
+PUT {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "phone": 12345678,
+  "city": "Bogotá",
+  "address": "Calle 20",
+  "gender": "Female"
+}
+
+### PUT contacto inexistente: 404
+PUT {{baseUrl}}/api/contactos/id-inexistente
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Pérez",
+  "phone": "0012345678",
+  "city": "Bogotá",
+  "address": "Calle 20",
+  "gender": "Female"
+}
+
+### DELETE contacto inexistente: 404
+DELETE {{baseUrl}}/api/contactos/id-inexistente
+
+### DELETE contacto creado: 204, sin contenido. Ejecutar al final.
+DELETE {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
