@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test tests/tareas.test.js tests/contactos.test.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
     "sql": "node --no-warnings scripts/sql-playground.js"
   },
   "dependencies": {
