@@ -1,4 +1,9 @@
-const modelo = require('../models/contactos');
+const modelo = require('../models/contacto.model');
+
+function presentar(contacto) {
+    const { id, firstName, lastName, phone, city, address, gender } = contacto;
+    return { id, firstName, lastName, phone, city, address, gender };
+}
 
 function validarContacto(datos) {
     const { firstName, lastName, phone, city, address, gender } = datos ?? {};
@@ -27,7 +32,7 @@ function prepararContacto(datos) {
 }
 
 function listar(req, res) {
-    res.status(200).json(modelo.obtenerTodos());
+    res.status(200).json(modelo.obtenerTodos().map(presentar));
 }
 
 function obtenerPorId(req, res) {
@@ -35,7 +40,7 @@ function obtenerPorId(req, res) {
     if (!contacto) {
         return res.status(404).json({ error: 'Contacto no encontrado.' });
     }
-    res.status(200).json(contacto);
+    res.status(200).json(presentar(contacto));
 }
 
 function crear(req, res) {
@@ -45,7 +50,7 @@ function crear(req, res) {
     }
 
     const nuevoContacto = modelo.crear(prepararContacto(req.body));
-    res.status(201).json(nuevoContacto);
+    res.status(201).json(presentar(nuevoContacto));
 }
 
 function actualizar(req, res) {
@@ -60,7 +65,7 @@ function actualizar(req, res) {
     }
 
     const actualizado = modelo.actualizar(req.params.id, prepararContacto(req.body));
-    res.status(200).json(actualizado);
+    res.status(200).json(presentar(actualizado));
 }
 
 function eliminar(req, res) {

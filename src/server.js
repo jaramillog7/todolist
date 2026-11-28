@@ -1,10 +1,11 @@
 const express = require('express');
 const path = require('path');
-const tareasRoutes = require('./routes/tareas');
+const tareasRoutes = require('./routes/tareas.routes');
 const tareasProfesorRoutes = require('./routes/tareasProfesor');
-const contactosRoutes = require('./routes/contactos');
+const contactosRoutes = require('./routes/contactos.routes');
+const contactosProfesorRoutes = require('./routes/contactosProfesor');
 const tareasController = require('./controllers/tareasProfesor');
-const contactosController = require('./controllers/contactos');
+const contactosController = require('./controllers/contactosProfesor');
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -28,7 +29,7 @@ app.use('/tareas', express.static(path.join(__dirname, '..', 'tareas')));
 app.use('/contactos', express.static(path.join(__dirname, '..', 'contactos')));
 
 app.use('/tareas', tareasProfesorRoutes);
-app.use('/contactos', contactosRoutes);
+app.use('/contactos', contactosProfesorRoutes);
 
 if (require.main === module) {
     app.listen(PORT, () => {

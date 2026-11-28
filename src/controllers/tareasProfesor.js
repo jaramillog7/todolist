@@ -1,4 +1,4 @@
-const modelo = require('../models/tareas');
+const modelo = require('../models/tarea.model');
 
 function presentar(tarea) {
     return { id: tarea.id, titulo: tarea.texto, completada: tarea.completada };

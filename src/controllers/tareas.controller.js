@@ -1,4 +1,4 @@
-const modelo = require('../models/tareas');
+const modelo = require('../models/tarea.model');
 
 function listar(req, res) {
     res.status(200).json(modelo.obtenerTodas());

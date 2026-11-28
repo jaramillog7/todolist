@@ -1,5 +1,5 @@
 const express = require('express');
-const controller = require('../controllers/tareas');
+const controller = require('../controllers/tareas.controller');
 
 const router = express.Router();
 

@@ -42,7 +42,9 @@ async function crearContacto(t) {
 test('GET lista contactos', async () => {
     const response = await solicitar('GET');
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), []);
+    const contactos = await response.json();
+    assert.ok(contactos.length >= 3);
+    assert.ok(contactos.every((contacto) => contacto.id && contacto.firstName && contacto.phone));
 });
 
 test('GET contacto por ID y 404', async (t) => {
