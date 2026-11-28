@@ -31,6 +31,14 @@ function listar(req, res) {
     res.status(200).json(contactos);
 }
 
+function obtenerPorId(req, res) {
+    const contacto = contactos.find((contacto) => contacto.id === req.params.id);
+    if (!contacto) {
+        return res.status(404).json({ error: 'Contacto no encontrado.' });
+    }
+    res.status(200).json(contacto);
+}
+
 function crear(req, res) {
     const error = validarContacto(req.body);
     if (error) {
@@ -68,4 +76,4 @@ function eliminar(req, res) {
     res.status(204).send();
 }
 
-module.exports = { listar, crear, actualizar, eliminar };
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };

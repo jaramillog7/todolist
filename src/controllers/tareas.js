@@ -5,6 +5,14 @@ function listar(req, res) {
     res.status(200).json(tareas);
 }
 
+function obtenerPorId(req, res) {
+    const tarea = tareas.find((tarea) => tarea.id === req.params.id);
+    if (!tarea) {
+        return res.status(404).json({ error: 'Tarea no encontrada.' });
+    }
+    res.status(200).json(tarea);
+}
+
 function crear(req, res) {
     const texto = req.body?.texto;
 
@@ -52,4 +60,4 @@ function eliminar(req, res) {
     res.status(204).send();
 }
 
-module.exports = { listar, crear, actualizar, eliminar };
+module.exports = { listar, obtenerPorId, crear, actualizar, eliminar };
