@@ -1,12 +1,11 @@
-const { randomUUID } = require('crypto');
-const tareas = require('../models/tareas');
+const modelo = require('../models/tareas');
 
 function listar(req, res) {
-    res.status(200).json(tareas);
+    res.status(200).json(modelo.obtenerTodas());
 }
 
 function obtenerPorId(req, res) {
-    const tarea = tareas.find((tarea) => tarea.id === req.params.id);
+    const tarea = modelo.obtenerPorId(req.params.id);
     if (!tarea) {
         return res.status(404).json({ error: 'Tarea no encontrada.' });
     }
@@ -20,18 +19,12 @@ function crear(req, res) {
         return res.status(400).json({ error: 'El texto debe tener entre 1 y 100 caracteres.' });
     }
 
-    const nuevaTarea = {
-        id: randomUUID(),
-        texto: texto.trim(),
-        completada: false
-    };
-
-    tareas.push(nuevaTarea);
+    const nuevaTarea = modelo.crear(texto.trim());
     res.status(201).json(nuevaTarea);
 }
 
 function actualizar(req, res) {
-    const tarea = tareas.find((tarea) => tarea.id === req.params.id);
+    const tarea = modelo.obtenerPorId(req.params.id);
 
     if (!tarea) {
         return res.status(404).json({ error: 'Tarea no encontrada.' });
@@ -44,19 +37,15 @@ function actualizar(req, res) {
         return res.status(400).json({ error: 'Envía texto de 1 a 100 caracteres y completada como booleano.' });
     }
 
-    tarea.texto = texto.trim();
-    tarea.completada = completada;
-    res.status(200).json(tarea);
+    const actualizada = modelo.actualizar(req.params.id, texto.trim(), completada);
+    res.status(200).json(actualizada);
 }
 
 function eliminar(req, res) {
-    const indice = tareas.findIndex((tarea) => tarea.id === req.params.id);
-
-    if (indice === -1) {
+    if (!modelo.eliminar(req.params.id)) {
         return res.status(404).json({ error: 'Tarea no encontrada.' });
     }
 
-    tareas.splice(indice, 1);
     res.status(204).send();
 }
 

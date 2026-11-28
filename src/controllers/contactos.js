@@ -1,5 +1,4 @@
-const { randomUUID } = require('crypto');
-const contactos = require('../models/contactos');
+const modelo = require('../models/contactos');
 
 function validarContacto(datos) {
     const { firstName, lastName, phone, city, address, gender } = datos ?? {};
@@ -28,11 +27,11 @@ function prepararContacto(datos) {
 }
 
 function listar(req, res) {
-    res.status(200).json(contactos);
+    res.status(200).json(modelo.obtenerTodos());
 }
 
 function obtenerPorId(req, res) {
-    const contacto = contactos.find((contacto) => contacto.id === req.params.id);
+    const contacto = modelo.obtenerPorId(req.params.id);
     if (!contacto) {
         return res.status(404).json({ error: 'Contacto no encontrado.' });
     }
@@ -45,13 +44,12 @@ function crear(req, res) {
         return res.status(400).json({ error });
     }
 
-    const nuevoContacto = { id: randomUUID(), ...prepararContacto(req.body) };
-    contactos.push(nuevoContacto);
+    const nuevoContacto = modelo.crear(prepararContacto(req.body));
     res.status(201).json(nuevoContacto);
 }
 
 function actualizar(req, res) {
-    const contacto = contactos.find((contacto) => contacto.id === req.params.id);
+    const contacto = modelo.obtenerPorId(req.params.id);
     if (!contacto) {
         return res.status(404).json({ error: 'Contacto no encontrado.' });
     }
@@ -61,18 +59,15 @@ function actualizar(req, res) {
         return res.status(400).json({ error });
     }
 
-    Object.assign(contacto, prepararContacto(req.body));
-    res.status(200).json(contacto);
+    const actualizado = modelo.actualizar(req.params.id, prepararContacto(req.body));
+    res.status(200).json(actualizado);
 }
 
 function eliminar(req, res) {
-    const indice = contactos.findIndex((contacto) => contacto.id === req.params.id);
-
-    if (indice === -1) {
+    if (!modelo.eliminar(req.params.id)) {
         return res.status(404).json({ error: 'Contacto no encontrado.' });
     }
 
-    contactos.splice(indice, 1);
     res.status(204).send();
 }
 
