@@ -162,3 +162,87 @@ DELETE {{baseUrl}}/api/contactos/id-inexistente
 
 ### DELETE contacto creado: 204, sin contenido. Ejecutar al final.
 DELETE {{baseUrl}}/api/contactos/{{crearContacto.response.body.$.id}}
+
+# Rutas oficiales sin barra final: JSON. /tareas/ y /contactos/ muestran las páginas HTML.
+# Tareas oficiales. Ejecuta crearTareaOficial antes de consultar, actualizar o eliminar por ID.
+### GET tareas oficiales: 200
+GET {{baseUrl}}/tareas
+
+### POST tarea oficial: 201
+# @name crearTareaOficial
+POST {{baseUrl}}/tareas
+Content-Type: application/json
+
+{
+  "titulo": "Estudiar Express"
+}
+
+### GET tarea oficial por ID: 200
+GET {{baseUrl}}/tareas/{{crearTareaOficial.response.body.$.id}}
+
+### PUT tarea oficial, solo estado: 200
+PUT {{baseUrl}}/tareas/{{crearTareaOficial.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "completada": true
+}
+
+### POST tarea oficial sin título: 400
+POST {{baseUrl}}/tareas
+Content-Type: application/json
+
+{}
+
+### GET tarea oficial inexistente: 404
+GET {{baseUrl}}/tareas/id-inexistente
+
+### DELETE tarea oficial: 204, sin contenido. Ejecutar al final.
+DELETE {{baseUrl}}/tareas/{{crearTareaOficial.response.body.$.id}}
+
+# Contactos oficiales. Ejecuta crearContactoOficial antes de consultar, actualizar o eliminar por ID.
+### GET contactos oficiales: 200
+GET {{baseUrl}}/contactos
+
+### POST contacto oficial: 201
+# @name crearContactoOficial
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Laura",
+  "apellido": "Rojas",
+  "telefono": "3001234567",
+  "email": "laura@example.com",
+  "ciudad": "Cali"
+}
+
+### GET contacto oficial por ID: 200
+GET {{baseUrl}}/contactos/{{crearContactoOficial.response.body.$.id}}
+
+### PUT contacto oficial: 200
+PUT {{baseUrl}}/contactos/{{crearContactoOficial.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "nombre": "Laura",
+  "apellido": "Rojas",
+  "telefono": "3107654321",
+  "email": "laura@example.com",
+  "ciudad": "Palmira"
+}
+
+### POST contacto oficial con teléfono inválido: 400
+POST {{baseUrl}}/contactos
+Content-Type: application/json
+
+{
+  "nombre": "Laura",
+  "telefono": "12"
+}
+
+### GET contacto oficial inexistente: 404
+GET {{baseUrl}}/contactos/id-inexistente
+
+### DELETE contacto oficial: 204, sin contenido. Ejecutar al final.
+DELETE {{baseUrl}}/contactos/{{crearContactoOficial.response.body.$.id}}
