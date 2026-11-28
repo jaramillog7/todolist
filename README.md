@@ -1,6 +1,6 @@
 # Taller DOM + API con Node.js y Express
 
-Hecho por Sayi Ramirez Y Giuliano Jaramillo
+Hecho por Sayi Ramirez y Giuliano Jaramillo
 
 ## ¿De qué trata el proyecto?
 
@@ -12,12 +12,26 @@ En la lista de tareas puedo agregar, editar, marcar como completadas y eliminar 
 
 Usé **HTML** para la estructura de las páginas, **CSS** para el diseño y **JavaScript** para manejar los formularios y actualizar la información en pantalla. Después configuré un servidor con **Node.js y Express**.
 
-Para comunicar las páginas con el servidor utilicé `fetch()`. La API tiene estos métodos para tareas y contactos:
+Para comunicar las páginas con el servidor utilicé `fetch()`.
 
-- **GET:** consultar los registros.
-- **POST:** agregar uno nuevo.
-- **PUT:** actualizar uno existente.
-- **DELETE:** eliminarlo.
+### Organización de la API
+
+En `src/routes/` definí las rutas de tareas y contactos. En `src/controllers/` puse las funciones que reciben las solicitudes, validan los datos y responden. En `src/models/` dejé los arreglos donde se guardan los registros temporalmente.
+
+### Endpoints
+
+| Método | Endpoint | Función |
+| --- | --- | --- |
+| GET | `/api/tareas` | Consultar todas las tareas. |
+| POST | `/api/tareas` | Agregar una tarea. |
+| PUT | `/api/tareas/:id` | Actualizar el texto y el estado de una tarea. |
+| DELETE | `/api/tareas/:id` | Eliminar una tarea. |
+| GET | `/api/contactos` | Consultar todos los contactos. |
+| POST | `/api/contactos` | Agregar un contacto. |
+| PUT | `/api/contactos/:id` | Actualizar un contacto. |
+| DELETE | `/api/contactos/:id` | Eliminar un contacto. |
+
+En [api.http](api.http) dejé solicitudes para probar respuestas exitosas y errores. Primero creo un registro para usar su ID en las pruebas de actualización y eliminación.
 
 ## ¿Cómo se ejecuta?
 
@@ -39,4 +53,6 @@ Por ahora, los datos de la API se guardan en arreglos del servidor. **Si reinici
 
 Con este trabajo practiqué la manipulación del DOM, los eventos de JavaScript y la diferencia entre una página web y una API. También entendí mejor cómo funcionan las peticiones HTTP y las respuestas del servidor.
 
-Utilicé **ChatGPT como apoyo** para revisar código y hacer pruebas. Fui trabajando cada cambio por separado y guardando los avances con commits en GitHub.
+Utilicé **ChatGPT y Codex** como apoyo para planear los cambios, revisar el código, implementar las funciones por etapas y verificar los resultados. Por ejemplo, pedí: “Organiza la API Express en rutas, controladores y modelos sin cambiar su comportamiento” y “Crea pruebas HTTP válidas e inválidas para tareas y contactos”.
+
+Después revisé las respuestas HTTP y las validaciones, comprobé que las dos páginas siguieran funcionando y revisé los commits. Fui guardando los avances por separado en GitHub.
